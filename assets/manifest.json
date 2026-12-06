@@ -1,0 +1,279 @@
+{
+  "assets": [
+    {
+      "id": "hero-wide",
+      "file": "hero/hero-wide.jpg",
+      "width": 1600,
+      "height": 679,
+      "bytes": 174987,
+      "status": "real",
+      "shows": "The Witch in her black pointed hat and ragged black cape, umbrella raised, with two wolves on a yellow hill; Winged Monkeys and crows streaming after the Wizard's green balloon with Dorothy and Toto in its basket, the Emerald City between them (wide 2.36:1, cropped inside the picture's drawn frame)",
+      "use": "Landing page hero banner",
+      "source": "AI-Art/escape-from-oz-key-art-v7.png"
+    },
+    {
+      "id": "hero-square",
+      "file": "hero/hero-square.jpg",
+      "width": 1000,
+      "height": 806,
+      "bytes": 127613,
+      "status": "real",
+      "shows": "Same scene, squarer 1.24:1 crop of the box cover (the Witch in her black pointed hat shown whole)",
+      "use": "Landing page hero on narrow screens",
+      "source": "AI-Art/escape-from-oz-box-cover-v4.png"
+    },
+    {
+      "id": "og-image",
+      "file": "hero/og-image.jpg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 127182,
+      "status": "real",
+      "shows": "Key art with the title 'Dorothy vs the Witch: Escape from Oz' set in the sky, the Witch in her black pointed hat at left (1.9:1 crop)",
+      "use": "Open Graph / Twitter link-preview image",
+      "source": "AI-Art/escape-from-oz-key-art-titled-v3.png"
+    },
+    {
+      "id": "board-7x7",
+      "file": "board/board-7x7.jpg",
+      "width": 1000,
+      "height": 1000,
+      "bytes": 161455,
+      "status": "real",
+      "shows": "7x7 map of Oz: pale Deadly Desert ring and a darker green 5x5 Witch's reach, inside four country bands (North purple star, East blue silver shoe, South red grain sheaf, West yellow umbrella with the Witch's castle), Emerald City on the centre cell",
+      "use": "Game board background; overlay a CSS grid at 17.45%/17.45% inset, cells 9.3% wide (same grid as the printed board, checked to within 1 px at 3273 px)",
+      "source": "AI-Art/escape-from-oz-board-no-balloon-v1.png",
+      "grid": {
+        "x": 174.5,
+        "y": 174.5,
+        "cell": 93.0,
+        "cols": 7,
+        "rows": 7,
+        "size": 651.0,
+        "pct_inset": 17.45,
+        "pct_cell": 9.3,
+        "note": "pixel values for the 1000x1000 file; the Witch's reach is the inner 5x5 (cols/rows 1-5)"
+      }
+    },
+    {
+      "id": "card-back",
+      "file": "cards/card-back.jpg",
+      "width": 480,
+      "height": 687,
+      "bytes": 85758,
+      "status": "real",
+      "shows": "Dorothy and Toto in the green balloon over the Emerald City, a Winged Monkey each side, in an Art Nouveau frame with the four country colours",
+      "use": "Face-down cards, hands, deck stack",
+      "source": "images/escape-from-oz-card-back.png"
+    },
+    {
+      "id": "suit-north-face",
+      "file": "cards/face-north.webp",
+      "width": 420,
+      "height": 582,
+      "bytes": 51818,
+      "status": "real",
+      "shows": "North (Gillikin country) suit card illustration in the house linocut style (notched card shape, transparent outside, no number); top-left and bottom-right notches are where number + glyph go",
+      "use": "Card face background; add rank number and glyph in the notches with CSS, rotate 180 deg for the bottom-right",
+      "source": "images/suit-bg-north.png, AI-Art/escape-from-oz-card-face-mask-v1.png"
+    },
+    {
+      "id": "suit-east-face",
+      "file": "cards/face-east.webp",
+      "width": 420,
+      "height": 582,
+      "bytes": 45126,
+      "status": "real",
+      "shows": "East (Munchkin country) suit card illustration in the house linocut style (notched card shape, transparent outside, no number); top-left and bottom-right notches are where number + glyph go",
+      "use": "Card face background; add rank number and glyph in the notches with CSS, rotate 180 deg for the bottom-right",
+      "source": "images/suit-bg-east.png, AI-Art/escape-from-oz-card-face-mask-v1.png"
+    },
+    {
+      "id": "suit-south-face",
+      "file": "cards/face-south.webp",
+      "width": 420,
+      "height": 582,
+      "bytes": 53936,
+      "status": "real",
+      "shows": "South (Quadling country) suit card illustration in the house linocut style (notched card shape, transparent outside, no number); top-left and bottom-right notches are where number + glyph go",
+      "use": "Card face background; add rank number and glyph in the notches with CSS, rotate 180 deg for the bottom-right",
+      "source": "images/suit-bg-south.png, AI-Art/escape-from-oz-card-face-mask-v1.png"
+    },
+    {
+      "id": "suit-west-face",
+      "file": "cards/face-west.webp",
+      "width": 420,
+      "height": 582,
+      "bytes": 49722,
+      "status": "real",
+      "shows": "West (Winkie country) suit card illustration in the house linocut style (notched card shape, transparent outside, no number); top-left and bottom-right notches are where number + glyph go",
+      "use": "Card face background; add rank number and glyph in the notches with CSS, rotate 180 deg for the bottom-right",
+      "source": "images/suit-bg-west.png, AI-Art/escape-from-oz-card-face-mask-v1.png"
+    },
+    {
+      "id": "glyph-north",
+      "file": "glyphs/glyph-north.png",
+      "width": 160,
+      "height": 153,
+      "bytes": 15654,
+      "status": "real",
+      "shows": "North country symbol (star) in its suit colour, transparent",
+      "use": "Suit marker in card corners, country labels, trick display",
+      "source": "images/suit_north.png"
+    },
+    {
+      "id": "glyph-east",
+      "file": "glyphs/glyph-east.png",
+      "width": 160,
+      "height": 58,
+      "bytes": 7935,
+      "status": "real",
+      "shows": "East country symbol (silver shoe) in its suit colour, transparent",
+      "use": "Suit marker in card corners, country labels, trick display",
+      "source": "images/suit_east.png"
+    },
+    {
+      "id": "glyph-south",
+      "file": "glyphs/glyph-south.png",
+      "width": 125,
+      "height": 160,
+      "bytes": 22743,
+      "status": "real",
+      "shows": "South country symbol (sheaf of grain) in its suit colour, transparent",
+      "use": "Suit marker in card corners, country labels, trick display",
+      "source": "images/suit_south.png"
+    },
+    {
+      "id": "glyph-west",
+      "file": "glyphs/glyph-west.png",
+      "width": 160,
+      "height": 158,
+      "bytes": 14041,
+      "status": "real",
+      "shows": "West country symbol (umbrella) in its suit colour, transparent",
+      "use": "Suit marker in card corners, country labels, trick display",
+      "source": "images/suit_west.png"
+    },
+    {
+      "id": "arrow-north",
+      "file": "arrows/arrow-north.png",
+      "width": 97,
+      "height": 140,
+      "bytes": 1378,
+      "status": "real",
+      "shows": "Black arrow pointing north, transparent (tint via CSS filter/mask)",
+      "use": "Move indicators on board and in the trick display",
+      "source": "images/direction_north.png"
+    },
+    {
+      "id": "arrow-east",
+      "file": "arrows/arrow-east.png",
+      "width": 140,
+      "height": 97,
+      "bytes": 1290,
+      "status": "real",
+      "shows": "Black arrow pointing east, transparent (tint via CSS filter/mask)",
+      "use": "Move indicators on board and in the trick display",
+      "source": "images/direction_east.png"
+    },
+    {
+      "id": "arrow-south",
+      "file": "arrows/arrow-south.png",
+      "width": 97,
+      "height": 140,
+      "bytes": 1391,
+      "status": "real",
+      "shows": "Black arrow pointing south, transparent (tint via CSS filter/mask)",
+      "use": "Move indicators on board and in the trick display",
+      "source": "images/direction_south.png"
+    },
+    {
+      "id": "arrow-west",
+      "file": "arrows/arrow-west.png",
+      "width": 140,
+      "height": 97,
+      "bytes": 1413,
+      "status": "real",
+      "shows": "Black arrow pointing west, transparent (tint via CSS filter/mask)",
+      "use": "Move indicators on board and in the trick display",
+      "source": "images/direction_west.png"
+    },
+    {
+      "id": "gust-card-wait",
+      "file": "cards/gust-card-wait.webp",
+      "width": 480,
+      "height": 687,
+      "bytes": 39576,
+      "status": "real",
+      "shows": "Gust of Wind card, waiting side: the balloon on its tether above the Emerald City under a sleeping wind-head; no text",
+      "use": "The Gust of Wind card beside Dorothy's seat before it is played",
+      "source": "images/gust-back.png"
+    },
+    {
+      "id": "gust-card-played",
+      "file": "cards/gust-card-played.webp",
+      "width": 480,
+      "height": 687,
+      "bytes": 48678,
+      "status": "real",
+      "shows": "Gust of Wind card, played side: the wind-head blowing the balloon sideways; printed 'Gust of Wind' and 'Move Twice'",
+      "use": "The Gust of Wind card once it has been played (this hand)",
+      "source": "images/gust-front.png"
+    },
+    {
+      "id": "balloon-token",
+      "file": "tokens/balloon-token.png",
+      "width": 240,
+      "height": 240,
+      "bytes": 62147,
+      "status": "real",
+      "shows": "The Wizard's green balloon seen from above (gores in three greens) on a cream disc, transparent outside; reads on the sand ring and the green reach at 40-60 px",
+      "use": "The balloon token on the board",
+      "source": "AI-Art/escape-from-oz-balloon-marker-v1.png"
+    },
+    {
+      "id": "role-dorothy",
+      "file": "roles/role-dorothy.png",
+      "width": 240,
+      "height": 240,
+      "bytes": 114776,
+      "status": "real",
+      "shows": "Dorothy in her pink sunbonnet looking over the basket of the balloon, Toto beside her, circular badge",
+      "use": "Dorothy role badge / score panel",
+      "source": "AI-Art/escape-from-oz-key-art-v7.png"
+    },
+    {
+      "id": "role-witch",
+      "file": "roles/role-witch.png",
+      "width": 240,
+      "height": 240,
+      "bytes": 82381,
+      "status": "real",
+      "shows": "The Witch in her black pointed hat and ragged black cape, pale face, umbrella raised; circular badge",
+      "use": "The Witch role badge / score panel",
+      "source": "AI-Art/escape-from-oz-key-art-v7.png"
+    },
+    {
+      "id": "favicon-64",
+      "file": "favicon/favicon-64.png",
+      "width": 64,
+      "height": 64,
+      "bytes": 7539,
+      "status": "real",
+      "shows": "The green balloon on a cream disc on a deep emerald rounded square",
+      "use": "Browser tab icon (64px)",
+      "source": "AI-Art/escape-from-oz-balloon-marker-v1.png"
+    },
+    {
+      "id": "favicon-32",
+      "file": "favicon/favicon-32.png",
+      "width": 32,
+      "height": 32,
+      "bytes": 2684,
+      "status": "real",
+      "shows": "The green balloon on a cream disc on a deep emerald rounded square",
+      "use": "Browser tab icon (32px)",
+      "source": "AI-Art/escape-from-oz-balloon-marker-v1.png"
+    }
+  ]
+}
