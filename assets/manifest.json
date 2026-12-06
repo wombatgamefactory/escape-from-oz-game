@@ -27,11 +27,11 @@
       "file": "hero/og-image.jpg",
       "width": 1200,
       "height": 630,
-      "bytes": 127182,
+      "bytes": 149994,
       "status": "real",
-      "shows": "Key art with the title 'Dorothy vs the Witch: Escape from Oz' set in the sky, the Witch in her black pointed hat at left (1.9:1 crop)",
+      "shows": "Key art with the title 'Dorothy vs the Witch: Escape from Oz' set in the sky top left, the Witch in her black pointed hat at left, the Winged Monkeys and the Emerald City in the middle, and Dorothy and Toto in the green balloon's basket at right (1.9:1)",
       "use": "Open Graph / Twitter link-preview image",
-      "source": "AI-Art/escape-from-oz-key-art-titled-v3.png"
+      "source": "site-images-v2/escape_from_oz_logo_graph.jpg"
     },
     {
       "id": "board-7x7",
