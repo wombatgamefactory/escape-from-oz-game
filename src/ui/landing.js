@@ -83,7 +83,7 @@ export const STRIP = [
 export function heroHtml() {
   const wide = assetUrl('hero-wide');
   const source = wide ? `<source media="(min-width: 760px)" srcset="${wide}">` : '';
-  const fallback = img('hero-square', { alt: "Dorothy and Toto ride the Wizard's green balloon over the Emerald City while the Wicked Witch of the West points her umbrella and her Winged Monkeys give chase.", cls: 'hero__img', label: 'Dorothy vs the Witch' });
+  const fallback = img('hero-square', { alt: "Dorothy, startled, holds Toto in the basket of the Wizard's green balloon. Far below, the Wicked Witch of the West shakes her umbrella and her Winged Monkeys give chase.", cls: 'hero__img', label: 'Dorothy vs the Witch' });
   return `<div class="hero__art"><picture>${source}${fallback}</picture></div>
       <div class="hero__text hero__text--title">
         <p class="hero__kicker">Escape from Oz</p>
@@ -104,7 +104,7 @@ export function extrasOf(setup) {
   const e = (setup && setup.extras) || {};
   return {
     roles: Array.isArray(e.roles) && e.roles.length === 2 ? e.roles : ['random', 'random'],
-    mode: MODES.includes(e.mode) ? e.mode : 'tournament', // the full game (rule book v8): first to 3 hands
+    mode: MODES.includes(e.mode) ? e.mode : 'tournament', // the full game (rule book v9): first to 3 hands
     level: LEVEL_IDS.includes(e.level) ? e.level : FIRST_VISIT_LEVEL,
   };
 }

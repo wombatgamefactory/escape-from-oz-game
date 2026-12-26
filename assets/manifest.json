@@ -5,33 +5,33 @@
       "file": "hero/hero-wide.jpg",
       "width": 1600,
       "height": 679,
-      "bytes": 174987,
+      "bytes": 170797,
       "status": "real",
-      "shows": "The Witch in her black pointed hat and ragged black cape, umbrella raised, with two wolves on a yellow hill; Winged Monkeys and crows streaming after the Wizard's green balloon with Dorothy and Toto in its basket, the Emerald City between them (wide 2.36:1, cropped inside the picture's drawn frame)",
+      "shows": "Dorothy, startled, holding Toto in the basket of the Wizard's green balloon, large in the centre; far below, the small Witch by her Yellow Castle at left with Winged Monkeys and crows flying up, and the Emerald City at right (wide 2.36:1)",
       "use": "Landing page hero banner",
-      "source": "AI-Art/escape-from-oz-key-art-v7.png"
+      "source": "AI-Art/escape-from-oz-key-art-v9.png"
     },
     {
       "id": "hero-square",
       "file": "hero/hero-square.jpg",
       "width": 1000,
       "height": 806,
-      "bytes": 127613,
+      "bytes": 140736,
       "status": "real",
-      "shows": "Same scene, squarer 1.24:1 crop of the box cover (the Witch in her black pointed hat shown whole)",
+      "shows": "Same scene, squarer 1.24:1, with more of the balloon",
       "use": "Landing page hero on narrow screens",
-      "source": "AI-Art/escape-from-oz-box-cover-v4.png"
+      "source": "AI-Art/escape-from-oz-box-cover-v5.png"
     },
     {
       "id": "og-image",
       "file": "hero/og-image.jpg",
       "width": 1200,
       "height": 630,
-      "bytes": 149994,
+      "bytes": 165801,
       "status": "real",
-      "shows": "Key art with the title 'Dorothy vs the Witch: Escape from Oz' set in the sky top left, the Witch in her black pointed hat at left, the Winged Monkeys and the Emerald City in the middle, and Dorothy and Toto in the green balloon's basket at right (1.9:1)",
+      "shows": "Dorothy, startled, holding Toto in the basket of the Wizard's green balloon, large in the centre; far below, the small Witch by her Yellow Castle at left with Winged Monkeys and crows flying up, and the Emerald City at right; the title is set in the sky top left (1.9:1)",
       "use": "Open Graph / Twitter link-preview image",
-      "source": "site-images-v2/escape_from_oz_logo_graph.jpg"
+      "source": "site-images-v3/escape_from_oz_logo_graph.jpg"
     },
     {
       "id": "board-7x7",
@@ -258,11 +258,11 @@
       "file": "roles/role-dorothy.png",
       "width": 240,
       "height": 240,
-      "bytes": 114776,
+      "bytes": 112259,
       "status": "real",
-      "shows": "Dorothy in her pink sunbonnet looking over the basket of the balloon, Toto beside her, circular badge",
+      "shows": "Dorothy in her pink sunbonnet, startled, with Toto's head beside her; circular badge",
       "use": "Dorothy role badge / score panel",
-      "source": "AI-Art/escape-from-oz-key-art-v7.png"
+      "source": "AI-Art/escape-from-oz-key-art-v9.png"
     },
     {
       "id": "role-witch",
