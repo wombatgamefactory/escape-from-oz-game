@@ -1,7 +1,7 @@
 // engine.js - the browser game kit's view of the game's engine (src/engine/), without changing a line of it.
 //
 // The kit plays a *game* made of *deals*. Here a kit game is the whole first-to-3-hands match (the engine's
-// tournament: rule book v10 calls it "a game") and a kit deal is a hand (the engine's "game": twelve tricks).
+// tournament: rule book v8 calls it "a game") and a kit deal is a hand (the engine's "game": twelve tricks).
 // "Single hand" is the same match with TOURNAMENT_WINS_NEEDED = 1, so it ends after one hand.
 //
 // The kit state is a thin shell round the engine's own tournament state, which sits in state.match and is the only
@@ -48,6 +48,7 @@ export function legalActionsFromView(view) {
 /** The engine's view of a seat. While a hand rests in 'between' the view's phase says so (the engine's own would say 'over'). */
 export function viewFor(state, seat) {
   const view = E.viewFor(state.match, seat);
+  view.level = state.level; // public, and a bug report made on a shared screen holds only this view
   if (state.phase === END_PHASE) view.phase = END_PHASE;
   return view;
 }

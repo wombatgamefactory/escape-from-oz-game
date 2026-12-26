@@ -2,7 +2,7 @@
 
 A two-player trick-taking duel on a map of Oz, played in the browser. About 30 minutes, ages 10 and up.
 
-The Wizard's green balloon is rising over the Emerald City, and this time Dorothy and Toto are in the basket. One player is Dorothy, riding for the Deadly Desert and home. The other is the Wicked Witch of the West, sending her Winged Monkeys to drag her back. Twelve tricks move one balloon across a 7×7 map of Oz. **The country you lead is the way the wind blows**: it decides which way the balloon moves. After trick twelve, if the balloon is out on the Deadly Desert (the outer ring of the map) Dorothy wins the hand. If it is still inside the Witch's reach (the inner 5×5), the Witch wins it. The first player to win three hands, swapping roles after each one, wins the game.
+The Wizard's green balloon is rising over the Emerald City, and this time Dorothy and Toto are in the basket. One player is Dorothy, riding for the Deadly Desert and home. The other is the Wicked Witch of the West, sending her Winged Monkeys to drag her back. Every trick moves one balloon across a 7×7 map of Oz. **The country you lead is the way the wind blows**: it decides which way the balloon moves. After the last trick, if the balloon is out on the Deadly Desert Dorothy wins the hand. If it is still inside the Witch's reach, the Witch wins it. The first player to win three hands, swapping roles after each one, wins the game.
 
 Dorothy leads the first trick of every hand, and holds the **Gust of Wind card**: once a hand it may be played with any card, leading or following, and that trick moves the balloon 2 steps instead of 1 (the card starts face down and is turned face up). The card goes back to waiting when roles swap.
 
@@ -10,13 +10,22 @@ The four countries are the suits, in Baum's colours: North is Gillikin purple (a
 
 **Play it online: <https://www.wombatgamefactory.com/escape-from-oz-game/>**
 
+There are three ways to play:
+
+| | Beginner | Regular | Advanced |
+|---|---|---|---|
+| Witch's reach (the rest of the map is Deadly Desert) | 3×3 | 5×5 | 5×5 |
+| Cards used | all 36 | 28: no 8s or 9s | 28: no 8s or 9s |
+| Cards each, and tricks in a hand | 12 | 12 | 13 |
+| Set aside face down, unseen | 12 | 4 | 2 |
+
 ## What is in the game
 
 - The full game (first to win three hands, roles swapping and the Gust of Wind card resetting every hand; the code calls it a tournament, and each hand a game), or a single hand.
 - Each seat can be a Human or an Easy, Medium or Hard bot, and plays the Witch, Dorothy or a random role (the other seat takes the other). Two humans can pass and play on one device (the hands are hidden between turns). Two bots play each other, which is a good way to watch a game.
 - A preview as you hover over (or tap) a card: where the balloon would go. Dorothy has a switch, "Play Gust of Wind: this trick moves the balloon 2 steps", above the hand; with it on, the preview shows the two-step move. A bot Dorothy uses the card by a fixed rule (never before trick 7), and a gust played by anyone is shown on the card, the map (the two steps are numbered), the trick area and the trick log.
 - A local stats screen with CSV and JSON export (one row for each game, with its hands), including how often, and on which trick, the Gust of Wind card was used. Results stay in your browser; nothing about who won is sent anywhere. The live site counts anonymous usage (games started and finished, never results) with Google Analytics, behind a cookie-consent banner; neither loads on localhost.
-- The printed rule book, as a PDF, in [`rules/`](rules/escape-from-oz-rule-book-v7.pdf), and a short how-to-play on the page.
+- The printed rule book, as a PDF, in [`rules/`](rules/escape-from-oz-rule-book-v8.pdf), and a short how-to-play on the page.
 - A built-in "report a problem" button (also Ctrl+Shift+B) that saves a JSON snapshot of the game as it stands, for bug reports.
 
 ## Run it locally
@@ -85,7 +94,7 @@ src/ui/                    the game's own screens: the map of Oz, seats, hand, t
 src/kit/                   the shared page shell, stats, analytics, bug report and bot driver (shared, never edited here)
 src/game-config.js         the game's name, address and rule book file
 assets/                    runtime art, and manifest.json listing every image
-rules/                     the printed rule book v7 (PDF)
+rules/                     the printed rule book v8 (PDF)
 tests/                     the game's Node and Playwright suites, the simulator, tests/qa (the game's QA scenarios),
                            tests/game-support.mjs (what the kit's tests need to know about the game)
 tests/kit/                 the shared test suites and kit-lock.json's hashes (shared, never edited here)

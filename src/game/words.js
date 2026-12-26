@@ -10,6 +10,7 @@
 // (tests/game-support.mjs, SWEEP.allowLines) lets through. Any other line that mentions one fails the sweep.
 
 import { ROLE_NAMES as ENGINE_ROLE_NAMES, SUIT_NAMES, cardName } from '../engine/index.js';
+import { LEVELS, LEVEL_IDS } from './levels.js';
 
 /** The engine's id for the Witch (the hunter) and for Dorothy (the escaper). */
 export const WITCH = 'ahab'; // engine name
@@ -46,6 +47,34 @@ export const GOAL = {
   [WITCH]: 'wants the balloon in her reach at the end',
   [DOROTHY]: 'wants the balloon on the Deadly Desert at the end',
 };
+
+// ---------- the play modes: the words. Every number comes from src/game/levels.js. ----------
+
+/** The inner zone and everything outside it. */
+export const ZONE_WORD = "Witch's reach";
+export const OUTSIDE_WORD = 'Deadly Desert';
+
+/** "3×3". */
+export const zoneSize = (info) => `${info.zoneSide}\u00d7${info.zoneSide}`;
+/** The rings of the 7×7 map outside the zone: "the outer ring" or "the two outer rings". */
+export const outsideRings = (info) => ((7 - info.zoneSide) / 2 === 2 ? 'the two outer rings' : 'the outer ring');
+
+/** The setup page's line for each mode: who it is for and what changes. */
+const MODE_LINES = {
+  beginner: (m) => `Start here. All ${m.deckSize} cards, and the ${ZONE_WORD} is the middle ${zoneSize(m)}: ${outsideRings(m)} of the map are ${OUTSIDE_WORD}. ${m.tricks} tricks, with ${m.setAside} cards set aside unseen.`,
+  regular: (m) => `For players who know the game. The 8s and 9s come out and the ${ZONE_WORD} is ${zoneSize(m)}: only ${outsideRings(m)} is ${OUTSIDE_WORD}. ${m.tricks} tricks, with ${m.setAside} cards set aside unseen, so you can work out more of the other hand.`,
+  advanced: (m) => `For players who like to read the other hand. The same map and cards as Regular, but ${m.handSize} cards each: ${m.tricks} tricks, with only ${m.setAside} cards set aside unseen.`,
+};
+export const modeLine = (id) => MODE_LINES[id](LEVELS[id]);
+
+/** "Beginner mode"; '' for a game started with no mode (the original rules). */
+export const modeName = (id) => (LEVELS[id] ? `${LEVELS[id].name} mode` : '');
+
+/** The mode whose rules these are (the shell's copy, under this game's names: state.rules), or null (no mode, or not a mode's). */
+export function levelOfRules(rules) {
+  if (!rules) return null;
+  return LEVEL_IDS.find((id) => Object.entries(ozRules(LEVELS[id].rules)).every(([k, v]) => rules[k] === v)) || null;
+}
 
 // ---------- sentences the engine words for us, in this game's words ----------
 

@@ -15,6 +15,7 @@ const BUILT_IN = {
   'hero-wide': 'hero/hero-wide.jpg',
   'hero-square': 'hero/hero-square.jpg',
   'board-7x7': 'board/board-7x7.jpg',
+  'board-3x3': 'board/board-3x3.jpg',
   'card-back': 'cards/card-back.jpg',
   'gust-card-wait': 'cards/gust-card-wait.webp',
   'gust-card-played': 'cards/gust-card-played.webp',
@@ -40,6 +41,9 @@ const BUILT_IN = {
 
 /** A copy of the id table, for the port's art.builtIn(). */
 export const builtInTable = () => ({ ...BUILT_IN });
+
+/** The map's side for these rules: the Beginner side shades a 3×3 Witch's reach, the other 5×5. */
+export const boardArtId = (rules) => (rules.HARPOON_RADIUS === 1 ? 'board-3x3' : 'board-7x7'); // engine name
 
 /** The art id for a country's glyph / arrow / card face. */
 export const GLYPH_ID = { N: 'glyph-north', E: 'glyph-east', S: 'glyph-south', W: 'glyph-west' };

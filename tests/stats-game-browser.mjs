@@ -65,7 +65,7 @@ const stored = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)
   const totalHands = games.reduce((a, g) => a + g.hands, 0);
   check('stats screen: the lead sentence counts hands and who won them', new RegExp(`${totalHands}\\s+hands played\\. The Witch won`).test(text) || new RegExp(`${totalHands} hands played`).test(text), text.slice(0, 200));
   check('stats screen: the game\'s own section follows "Scores by player count"', /Scores by player count[\s\S]*The Witch, Dorothy and the map[\s\S]*The Witch's win rate by matchup[\s\S]*Does leading first help\?[\s\S]*The Gust of Wind card[\s\S]*Full games[\s\S]*Where the balloon finished[\s\S]*Ties and the tiebreak/.test(text));
-  check('stats screen: the matchup rows add up to the hands', (await page.$$eval('.dialog .st table', (ts) => { const t = ts.find((x) => /Witch win rate/.test(x.textContent)); return t ? [...t.querySelectorAll('tbody tr')].reduce((a, r) => a + Number(r.children[1].textContent), 0) : -1; })) === totalHands);
+  check('stats screen: the matchup rows add up to the hands', (await page.$$eval('.dialog .st table', (ts) => { const t = ts.find((x) => /Matchup/.test(x.textContent)); return t ? [...t.querySelectorAll('tbody tr')].reduce((a, r) => a + Number(r.children[1].textContent), 0) : -1; })) === totalHands);
   check('stats screen: the Gust of Wind line (used in X% of hands, with the counts)', new RegExp(`Gust of Wind card used in \\d+% of hands \\(\\d+ of ${totalHands}\\)`).test(await page.textContent('.st__cardline')), await page.textContent('.dialog .st'));
   check('stats screen: the map is 7x7 and counts every hand', (await page.locator('.heat__cell').count()) === 49 && (await page.$$eval('.heat__cell', (c) => c.reduce((a, x) => a + (Number(x.textContent) || 0), 0))) === totalHands);
   check('stats screen: the full game is listed as finished, with its winner', /Full games\s*1 finished/.test(text), text.slice(0, 300));
@@ -83,6 +83,7 @@ const stored = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)
   check('analytics: a hand_end for every hand played', calls.filter((c) => c[1] === 'hand_end').length === totalHands);
   const starts = calls.filter((c) => c[1] === 'game_start').map((c) => c[2].mode);
   check('analytics: game_start says which mode was played, as before the kit port: single, single, tournament', starts.join() === 'single,single,tournament', starts.join());
+  check('analytics: level goes with mode on every event of a game (Beginner by default)', calls.filter((c) => c[2] && c[2].mode !== undefined).every((c) => c[2].level === 'beginner') && games.every((g) => g.level === 'beginner'));
   check('analytics: every hand_end carries the mode of its game', calls.filter((c) => c[1] === 'hand_end').every((c) => ['single', 'tournament'].includes(c[2].mode)));
   check('analytics: the usage events (stats, rules) carry no mode', calls.filter((c) => ['stats_viewed', 'stats_exported', 'rules_opened'].includes(c[1])).every((c) => !c[2] || c[2].mode === undefined));
   await page.keyboard.press('Escape');

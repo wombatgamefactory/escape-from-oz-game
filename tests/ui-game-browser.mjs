@@ -27,7 +27,7 @@ const K = pageKit({ browser, base: BASE, problems, shots: SHOTS });
 const { newPage, shot, tryClick, tryPress, overflow, humanStep, newStats } = K;
 
 /** The setup page: both seats' types and roles and the match length (the kit's form has no names for these). */
-async function setup(page, { t0 = 'human', t1 = 'easy', r0 = 'random', r1 = 'random', mode = 'single', q = 'seed=11', delay = 40, forced = false } = {}) {
+async function setup(page, { t0 = 'human', t1 = 'easy', r0 = 'random', r1 = 'random', mode = 'single', level = 'beginner', q = 'seed=11', delay = 40, forced = false } = {}) {
   await page.goto(`${BASE}?botdelay=${delay}&${q}`);
   await page.waitForSelector('#setup-form');
   await page.selectOption('select[name=type0]', t0);
@@ -35,6 +35,7 @@ async function setup(page, { t0 = 'human', t1 = 'easy', r0 = 'random', r1 = 'ran
   await page.selectOption('select[name=role0]', r0);
   await page.selectOption('select[name=role1]', r1);
   await page.check(`input[name=mode][value=${mode}]`);
+  await page.check(`input[name=level][value=${level}]`);
   if (forced) await page.check('#autoPlayForced');
   await page.click('#start');
 }
@@ -61,13 +62,21 @@ const handsDone = (page) => page.locator('.log__item').count();
   check('landing: the hero art loaded, with the kicker and the title', await page.$eval('.hero__img', (i) => i.complete && i.naturalWidth > 100) && /Escape from Oz/.test(await page.textContent('.hero')) && /Dorothy\s*vs the\s*Witch/.test(await page.textContent('.hero__title')));
   check('landing: the sub-line names the Gust of Wind card', /Gust of Wind/.test(await page.textContent('.hero__sub')));
   check('landing: a "Plays as" select for each seat (Random, The Witch, Dorothy), both on Random', (await page.locator('select[name^=role]').count()) === 2 && (await page.$$eval('select[name=role0] option', (o) => o.map((x) => x.textContent))).join() === 'Random,The Witch,Dorothy' && (await page.$eval('select[name=role0]', (s) => s.value)) === 'random' && (await page.$eval('select[name=role1]', (s) => s.value)) === 'random');
-  check('landing: the mode is Full game (checked) or Single hand, with the old wording', (await page.$eval('input[name=mode][value=tournament]', (r) => r.checked)) && !(await page.$eval('input[name=mode][value=single]', (r) => r.checked)) && /First to win 3 hands, about 30 minutes/.test(await page.textContent('.modeform')) && /Twelve tricks, about ten minutes/.test(await page.textContent('.modeform')));
+  check('landing: the mode is Full game (checked) or Single hand, with the old wording', (await page.$eval('input[name=mode][value=tournament]', (r) => r.checked)) && !(await page.$eval('input[name=mode][value=single]', (r) => r.checked)) && /First to win 3 hands, about 30 minutes/.test(await page.textContent('.lengthform')) && /12 tricks, about ten minutes/.test(await page.textContent('.lengthform')));
+  check('landing: the Mode choice is Beginner (checked on a first visit), Regular, Advanced', (await page.$$eval('input[name=level]', (r) => r.map((x) => `${x.value}:${x.checked}`))).join() === 'beginner:true,regular:false,advanced:false');
+  check('landing: How to play starts on Beginner', /Shown here: Beginner mode, 12 tricks/.test(await page.textContent('#how')));
+  await page.check('input[name=level][value=advanced]');
+  check('landing: picking Advanced changes How to play and the single hand\'s length', /Shown here: Advanced mode, 13 tricks/.test(await page.textContent('#how')) && /13 tricks, about ten minutes/.test(await page.textContent('.lengthform')));
+  await page.click('[data-action=open-rules]');
+  check('landing: the How to play dialog shows the picked mode', /Shown here: Advanced mode/.test(await page.textContent('.dialog')));
+  await page.keyboard.press('Escape');
+  await page.check('input[name=level][value=beginner]');
   check('landing: one player count, 2, and two seats', (await page.locator('input[name=players]').count()) === 1 && (await page.locator('fieldset.seatform:visible').count()) === 2);
   const href = await page.getAttribute('a[data-action=rulebook]', 'href');
   const r = await page.request.get(BASE + href);
   check('landing: the rule book link serves a PDF', r.status() === 200 && (await r.body()).slice(0, 4).toString() === '%PDF');
-  check('landing: the link opens rule book v7 (no other rule book is in rules/)', /escape-from-oz-rule-book-v7\.pdf$/.test(href) && (await page.request.get(`${BASE}rules/escape-from-oz-rule-book-v6.pdf`)).status() === 404 && (await page.request.get(`${BASE}rules/escape-from-oz-rule-book-v6-r2.pdf`)).status() === 404);
-  check('landing: the how to play explains the Gust of Wind card, and the footer names rule book v7', /The Gust of Wind card[\s\S]*2 steps/.test(await page.textContent('#how')) && /Rule book v7/.test(await page.textContent('.footer')));
+  check('landing: the link opens rule book v8 (no other rule book is in rules/)', /escape-from-oz-rule-book-v8\.pdf$/.test(href) && (await page.request.get(`${BASE}rules/escape-from-oz-rule-book-v7.pdf`)).status() === 404 && (await page.request.get(`${BASE}rules/escape-from-oz-rule-book-v6.pdf`)).status() === 404 && (await page.request.get(`${BASE}rules/escape-from-oz-rule-book-v6-r2.pdf`)).status() === 404);
+  check('landing: the how to play explains the Gust of Wind card, and the footer names rule book v8', /The Gust of Wind card[\s\S]*2 steps/.test(await page.textContent('#how')) && /Rule book v8/.test(await page.textContent('.footer')));
   await page.selectOption('select[name=role0]', 'witch');
   check('landing: the other seat cannot pick the same fixed role', await page.$eval('select[name=role1] option[value=witch]', (o) => o.disabled));
   await page.selectOption('select[name=role1]', 'dorothy');
@@ -99,10 +108,10 @@ const handsDone = (page) => page.locator('.log__item').count();
   check('human v Easy: the end panel shows the winner, the final board, the map legend of both seats and badges', (await page.locator('.end .board').count()) === 1 && (await page.locator('.end .badge').count()) >= 2 && /wins?!?/.test(await page.textContent('.end h2')) && /played (the Witch|Dorothy)\./.test(await page.textContent('.end')));
   check('human v Easy: the trick log has 12 lines', (await handsDone(page)) === 12);
   check('human v Easy: no horizontal scroll at the end', (await overflow(page)) <= 0);
-  check('human v Easy: the end panel\'s balloon sits on its cell and the verdict agrees with the outer ring', await page.evaluate(() => {
+  check('human v Easy: the end panel\'s balloon sits on its cell and the verdict agrees with the Beginner Deadly Desert (the two outer rings)', await page.evaluate(() => {
     const wh = document.querySelector('.end .board .balloon'); const g = document.querySelector('.end .board .board__grid').getBoundingClientRect(); const b = wh.getBoundingClientRect();
     const x = Number(wh.dataset.x); const y = Number(wh.dataset.y); const cell = g.width / 7;
-    const outer = x === 0 || y === 0 || x === 6 || y === 6;
+    const outer = x < 2 || y < 2 || x > 4 || y > 4;
     return Math.abs(b.left + b.width / 2 - (g.left + (x + 0.5) * cell)) < 2 && Math.abs(b.top + b.height / 2 - (g.top + (y + 0.5) * cell)) < 2 && outer === /Dorothy wins/.test(document.querySelector('.end .end__line').textContent);
   }));
   await page.click('.end [data-action=again]');
@@ -312,6 +321,40 @@ for (const w of [360, 390, 768, 1280, 1440]) {
   await page.waitForTimeout(100);
   check(`responsive ${w}px: after the Gust of Wind the card, trail and trick card fit, no horizontal scroll`, (await inView('.gcard')) && (await inView('.gmini')) && (await page.locator('.trail__step').count()) === 2 && (await overflow(page)) <= 0);
   await page.close();
+}
+
+// ---------- the three modes ----------
+for (const [level, name, tricks, zone] of [['beginner', 'Beginner', 12, 9], ['regular', 'Regular', 12, 25], ['advanced', 'Advanced', 13, 25]]) {
+  for (const w of [1280, 390]) {
+    const page = await newPage(w, w < 700 ? 844 : 900, w < 700 ? { hasTouch: true, isMobile: true } : {});
+    await setup(page, { level, mode: 'tournament', q: 'seed=21', delay: 20 });
+    await page.waitForSelector('.hand .card');
+    const src = await page.getAttribute('.board:not(.board--mini) .board__img', 'src');
+    check(`${level} ${w}px: the mode's name, map side, ${zone} zone cells and ${tricks} cards`, (await page.textContent('.status__mode')) === `${name} mode` && src.endsWith(level === 'beginner' ? 'board-3x3.jpg' : 'board-7x7.jpg') && (await page.locator('.board:not(.board--mini) .cell--reach').count()) === zone && (await page.locator('.hand .card').count()) === tricks && (await page.textContent('.status__trick')).includes(`of ${tricks}`));
+    const fit = await page.evaluate(() => { const hb = document.querySelector('.handbox').getBoundingClientRect(); const c = [...document.querySelectorAll('.hand .card')].map((e) => e.getBoundingClientRect()); return { inside: c.every((r) => r.left >= hb.left - 0.5 && r.right <= hb.right + 0.5), rows: new Set(c.map((r) => Math.round(r.top / 30))).size, width: c[0].width, v: document.documentElement.scrollHeight - innerHeight }; });
+    check(`${level} ${w}px: the hand fits (one row on desktop, two on a phone), no horizontal scroll${w > 1000 ? ', one screen' : ''}`, fit.inside && fit.width >= 44 && (w < 700 || fit.v <= 0) && (await overflow(page)) <= 0, JSON.stringify(fit));
+    await shot(page, `${level}-${w}-table`);
+    const s = await playHand(page);
+    check(`${level} ${w}px: a hand plays to its end in ${tricks} tricks`, s.plays === tricks && (await handsDone(page)) === tricks && (await page.textContent('.end--hand .end__mode')) === `${name} mode`, `${s.plays}`);
+    await shot(page, `${level}-${w}-hand-end`);
+    await page.click('#continue');
+    await page.waitForSelector('.hand .card');
+    check(`${level} ${w}px: the next hand keeps the mode`, (await page.textContent('.status__mode')) === `${name} mode` && (await page.locator('.hand .card').count()) === tricks);
+    await page.click('[data-action=open-rules]');
+    check(`${level} ${w}px: How to play in the game is this mode's`, (await page.textContent('.dialog')).includes(`Shown here: ${name} mode, ${tricks} tricks`) && (await overflow(page)) <= 0);
+    await shot(page, `${level}-${w}-how`);
+    await page.close();
+  }
+  for (const w of [1280, 390]) {
+    const page = await newPage(w, w < 700 ? 844 : 900, w < 700 ? { hasTouch: true, isMobile: true } : {});
+    await setup(page, { level, t0: 'easy', delay: 0 });
+    await page.waitForSelector('.end--game');
+    await page.click('.end--game [data-action=new]');
+    await page.waitForSelector('#setup-form');
+    check(`${level} ${w}px: the chosen mode is remembered on Change setup`, (await page.$eval(`input[name=level][value=${level}]`, (r) => r.checked)) && (await page.textContent('#how')).includes(`Shown here: ${name} mode`) && (await overflow(page)) <= 0);
+    await shot(page, `${level}-${w}-setup`);
+    await page.close();
+  }
 }
 
 // ---------- motion ----------

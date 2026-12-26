@@ -56,6 +56,28 @@
       }
     },
     {
+      "id": "board-3x3",
+      "file": "board/board-3x3.jpg",
+      "width": 1000,
+      "height": 1000,
+      "bytes": 167948,
+      "status": "real",
+      "shows": "The Beginner side of the map of Oz: the same picture as board-7x7 with a darker 3x3 Witch's reach and two rings of Deadly Desert",
+      "use": "Game board background in Beginner mode; same grid as board-7x7",
+      "source": "AI-Art/escape-from-oz-board-3x3-no-balloon-v1.png",
+      "grid": {
+        "x": 174.5,
+        "y": 174.5,
+        "cell": 93.0,
+        "cols": 7,
+        "rows": 7,
+        "size": 651.0,
+        "pct_inset": 17.45,
+        "pct_cell": 9.3,
+        "note": "pixel values for the 1000x1000 file; the Witch's reach is the inner 3x3 (cols/rows 2-4)"
+      }
+    },
+    {
       "id": "card-back",
       "file": "cards/card-back.jpg",
       "width": 480,

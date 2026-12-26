@@ -13,7 +13,7 @@ const { check, scenario, newPage, shot, finish, BASE, WIDTHS } = qa;
 const touchOpts = (w) => (w < 700 ? { hasTouch: true, isMobile: true } : {});
 
 /** The setup page and Start: both seats' types and roles, the match length (the kit's helpers know nothing of these). */
-async function setup(page, { t0 = 'human', t1 = 'easy', r0 = 'random', r1 = 'random', mode = 'single', q = 'seed=11', delay = 40 } = {}) {
+async function setup(page, { t0 = 'human', t1 = 'easy', r0 = 'random', r1 = 'random', mode = 'single', level = null, q = 'seed=11', delay = 40 } = {}) {
   await page.goto(`${BASE}?botdelay=${delay}&${q}`);
   await page.waitForSelector('#setup-form');
   await page.selectOption('select[name=type0]', t0);
@@ -21,6 +21,7 @@ async function setup(page, { t0 = 'human', t1 = 'easy', r0 = 'random', r1 = 'ran
   await page.selectOption('select[name=role0]', r0);
   await page.selectOption('select[name=role1]', r1);
   await page.check(`input[name=mode][value=${mode}]`);
+  if (level) await page.check(`input[name=level][value=${level}]`);
   await page.click('#start');
 }
 
@@ -196,9 +197,9 @@ for (const level of ['easy', 'medium', 'hard']) {
         return { dx: b.left + b.width / 2 - (g.left + (x + 0.5) * cell), dy: b.top + b.height / 2 - (g.top + (y + 0.5) * cell), x, y };
       });
       check('end frame: mini-board balloon centred on its cell', Math.abs(endOk.dx) < 2 && Math.abs(endOk.dy) < 2, JSON.stringify(endOk));
-      const outer = endOk.x === 0 || endOk.y === 0 || endOk.x === 6 || endOk.y === 6;
+      const outer = endOk.x < 2 || endOk.y < 2 || endOk.x > 4 || endOk.y > 4; // the first-visit mode is Beginner
       const winnerText = await page.textContent('.end .end__line');
-      check('end frame verdict agrees with the balloon position (outer ring = Dorothy wins)', outer === /Dorothy wins/.test(winnerText), `${winnerText} at ${endOk.x},${endOk.y}`);
+      check('end frame verdict agrees with the balloon position (the two outer rings = Dorothy wins)', outer === /Dorothy wins/.test(winnerText), `${winnerText} at ${endOk.x},${endOk.y}`);
       if (level === 'hard') {
         const gap = await page.evaluate(() => window.__gap);
         check(`Hard bot: main thread never stalled (longest gap ${Math.round(gap)} ms < 250)`, gap < 250);
@@ -412,6 +413,36 @@ await scenario('Words and art: nothing of the sister game or the film is anywher
   check('game-over frame: every picture loads', (await brokenImages(page)).length === 0, (await brokenImages(page)).join(', '));
   await page.click('[data-action=open-stats]').catch(() => {});
   await take(page, 'the end frame again');
+  // each mode: its setup page, How to play, table, a preview, hand end, game over and the stats of all three
+  for (const level of ['beginner', 'regular', 'advanced']) {
+    const pg = await newPage(1280, 900);
+    await pg.goto(`${BASE}?seed=11`);
+    await pg.waitForSelector('#setup-form');
+    await pg.check(`input[name=level][value=${level}]`);
+    await take(pg, `${level}: setup page and How to play`);
+    await setup(pg, { t0: 'human', t1: 'easy', r0: 'dorothy', mode: 'tournament', level, q: 'seed=21', delay: 20 });
+    await pg.waitForSelector('.hand .card.is-legal');
+    await pg.locator('.hand .card.is-legal').first().hover();
+    await take(pg, `${level}: first trick and preview`);
+    check(`${level}: every picture loads`, (await brokenImages(pg)).length === 0, (await brokenImages(pg)).join(', '));
+    await pg.click('[data-action=open-rules]');
+    await pg.waitForSelector('.dialog .how');
+    await take(pg, `${level}: How to play in the game`);
+    await pg.keyboard.press('Escape');
+    await playHand(pg);
+    await take(pg, `${level}: hand end`);
+    for (let guard = 0; guard < 6 && !(await pg.locator('.end--game').count()); guard++) {
+      await pg.click('#continue');
+      await pg.waitForSelector('.hand .card');
+      await playHand(pg);
+    }
+    await pg.waitForSelector('.end--game', { timeout: 120000 });
+    await take(pg, `${level}: game over`);
+    await pg.click('.end--game [data-action=open-stats]');
+    await pg.waitForSelector('.dialog .st');
+    await take(pg, `${level}: stats`);
+    await pg.close();
+  }
   const bad = seen.filter(([, text]) => FORBIDDEN.test(text)).map(([label, text]) => `${label}: "${text.match(FORBIDDEN)[0]}"`);
   check(`no forbidden word on ${seen.length} screens (setup, how to play, stats, play, previews, tooltips, hand ends, game over)`, bad.length === 0, bad.join(' | '));
   const all = seen.map(([, text]) => text).join('\n');

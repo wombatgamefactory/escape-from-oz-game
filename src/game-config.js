@@ -10,7 +10,7 @@ export const GAME_TAGLINE = 'The country you lead is the way the wind blows.';
 /** Where the finished game is published (trailing slash). */
 export const PUBLISH_URL = 'https://www.wombatgamefactory.com/escape-from-oz-game/';
 /** The rule book the landing page and the How to play dialog link to (a file under rules/). The one place that names it. */
-export const RULEBOOK_URL = 'rules/escape-from-oz-rule-book-v7.pdf';
+export const RULEBOOK_URL = 'rules/escape-from-oz-rule-book-v8.pdf';
 /** Footer line under the setup form. */
 export const FOOTER_VERSION = `Rule book ${(/-(v\d+)\.pdf$/.exec(RULEBOOK_URL) || [])[1] || ''} · Prototype art`;
 
