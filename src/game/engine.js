@@ -7,8 +7,11 @@
 // The kit state is a thin shell round the engine's own tournament state, which sits in state.match and is the only
 // thing the engine ever touches. The shell holds the fields the kit reads:
 //   kind 'game', n, phase, toAct (the next hand's leader while a hand rests in 'between'), hands (the hands in play),
-//   trickNo, handNo, handLog, rules, rulesCode, measures, result, mode ('tournament' | 'single'), manualSeats
+//   trickNo, handNo, handLog, rules, rulesCode, measures, result, mode ('tournament' | 'single'), level, manualSeats
 // and every one is recomputed from state.match after each change (sync). The shell is plain JSON, like the engine's.
+//
+// The play mode (levels.js) is the setup extra `level`: it becomes rule overrides at the start and is kept as
+// state.level (null = no level given, the original rules) for the whole match.
 //
 // It adds three small behaviours the kit expects of an engine:
 //   * a hand ends in the resting phase 'between' and { type: 'continue' } deals the next hand (startNextGame);
@@ -19,6 +22,7 @@
 // Every rule is still decided by src/engine/. Nothing here may change what the engine would do.
 
 import * as E from '../engine/index.js';
+import { levelInfo } from './levels.js';
 import { DOROTHY, ENGINE_ROLE_OF_KEY, describeEvent as wordEvent, reasonText, ozRules } from './words.js';
 
 const clone = (x) => JSON.parse(JSON.stringify(x));
@@ -164,8 +168,9 @@ function runForced(s, events) {
 }
 
 /**
- * The kit's startGame. `extras` is what the setup page read (roles per seat, mode); the kit's own tests call it with
- * none, so every extra has a default. `rules` is passed to the engine as it is (the page passes none: R6.5).
+ * The kit's startGame. `extras` is what the setup page read (roles per seat, mode, level); the kit's own tests call it
+ * with none, so every extra has a default. `rules` is passed to the engine over the level's own overrides (the page
+ * passes none: R6.5). No level = the original rules, so a start that says nothing plays as it always has.
  */
 export function startGame({ seed, players = PLAYERS, rules = {}, extras = {}, manualSeats = [] } = {}) {
   if (players !== PLAYERS) throw new Error('Escape from Oz is a two-player game.');
@@ -175,11 +180,13 @@ export function startGame({ seed, players = PLAYERS, rules = {}, extras = {}, ma
   if (choices[0] !== 'random' && choices[0] === choices[1]) throw new Error('One seat must be the Witch and the other Dorothy.');
   const roles = E.resolveRoles(r0, r1, E.makeRng(E.deriveSeed(seed, 'roles')));
   const single = extras.mode === 'single';
-  const match = E.createTournament({ seed, roles, rules: single ? { ...rules, ...SINGLE_HAND } : rules });
+  const level = levelInfo(extras.level); // throws on an unknown level
+  const match = E.createTournament({ seed, roles, rules: { ...level.rules, ...rules, ...(single ? SINGLE_HAND : {}) } });
   const s = {
     kind: 'game',
     n: PLAYERS,
     mode: single ? 'single' : 'tournament',
+    level: level.id, // 'beginner' | 'regular' | 'advanced' | null (original rules): see levels.js
     manualSeats: [...new Set(manualSeats)].sort((a, b) => a - b),
     handLog: [],
     result: null,

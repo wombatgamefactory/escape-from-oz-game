@@ -121,6 +121,7 @@ export function describeEvent(ev, names) {
 const RULE_KEYS = {
   GRID_SIZE: 'grid_size', // engine name
   HARPOON_RADIUS: 'witch_reach_radius', // engine name
+  OPEN_SEA: 'deadly_desert_area', // engine name
   MAX_RANK: 'max_rank', // engine name
   HAND_SIZE: 'hand_size', // engine name
   HANDS_PER_GAME: 'hands_per_game', // engine name

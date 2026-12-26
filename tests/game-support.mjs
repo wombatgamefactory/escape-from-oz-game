@@ -8,9 +8,9 @@ import { conservation as gameConservation } from './lib.mjs';
 import { balloonOf } from '../src/game/words.js';
 
 /** Node suites of this game's own, run after the kit's (names under tests/). A missing file is skipped with a note. */
-export const NODE_SUITES = ['rules.mjs', 'conformance.mjs', 'bots.mjs', 'sim-check.mjs', 'smoke-game.mjs', 'controller-game.mjs', 'stats-game.mjs', 'ui-game.mjs'];
+export const NODE_SUITES = ['rules.mjs', 'conformance.mjs', 'modes.mjs', 'bots.mjs', 'sim-check.mjs', 'smoke-game.mjs', 'controller-game.mjs', 'stats-game.mjs', 'ui-game.mjs'];
 /** The subset that needs only the engine and bots (run-all --engine). */
-export const ENGINE_SUITES = ['rules.mjs', 'conformance.mjs', 'bots.mjs', 'sim-check.mjs', 'smoke-game.mjs'];
+export const ENGINE_SUITES = ['rules.mjs', 'conformance.mjs', 'modes.mjs', 'bots.mjs', 'sim-check.mjs', 'smoke-game.mjs'];
 
 /**
  * The game's own browser suites (names under tests/), run by the kit's browser suites when they have finished
@@ -133,7 +133,7 @@ export const SWEEP = {
   skipPaths: [
     { rule: 'doc-section', path: '^(src/engine/|tests/rules\\.mjs$)' },
     { rule: 'internal-doc', path: '^(src/bots/(greedy|lookahead)\\.js|src/engine/whale-card\\.js|tests/bots\\.mjs|tests/fixtures/python-greedy-decisions\\.json)$' },
-    { rule: 'old-title', path: '^(src/engine/|src/bots/|tests/(rules|conformance|bots|sim|sim-check|sim-report|lib|smoke-game)\\.mjs$|tests/fixtures/|tests/kit/)' },
+    { rule: 'old-title', path: '^(src/engine/|src/bots/|tests/(rules|conformance|modes|bots|sim|sim-check|sim-report|lib|smoke-game)\\.mjs$|tests/fixtures/|tests/kit/)' },
   ],
   allowLines: [{ rule: 'old-title', pattern: 'engine name' }],
   personalNames: [w('De', 'an')],
