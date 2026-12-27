@@ -70,7 +70,7 @@ function vmOf(g, o = {}) {
   const g = scenario({ hands: [['N2', 'E1'], ['N5', 'S2']], leader: 0, roles: [DOROTHY, WITCH] });
   play(g, 'N2', 'N5');
   const s = trickSentence(g.tricks[0], g.roles);
-  check('sentence: follower wins reverses', /the follower wins, the balloon moves South, the opposite of the led country\.$/.test(s), s);
+  check('sentence: follower wins reverses', /the follower wins, the balloon moves South, the opposite of the led wind\.$/.test(s), s);
 }
 {
   const g = scenario({ hands: [['W6', 'E1'], ['S3', 'S2']], leader: 0, roles: [WITCH, DOROTHY] });
@@ -157,7 +157,7 @@ const bre = (card) => ({ type: 'play', card, breach: true });
   const g = scenario({ hands: [['E5', 'N1'], ['E9', 'N9']], leader: 0 });
   play(g, 'E5'); applyAction(g, bre('E9'));
   const s = trickSentence(g.tricks[0], g.roles);
-  check('sentence: a Gust of Wind follow that wins goes the opposite way, 2 steps', s === 'The Witch led East 5, Dorothy followed East 9 with the Gust of Wind card: the follower wins. Gust of Wind! The balloon moves 2 steps West, the opposite of the led country.', s);
+  check('sentence: a Gust of Wind follow that wins goes the opposite way, 2 steps', s === 'The Witch led East 5, Dorothy followed East 9 with the Gust of Wind card: the follower wins. Gust of Wind! The balloon moves 2 steps West, the opposite of the led wind.', s);
 }
 {
   // The Witch leads W5; Dorothy has no West, discards E9 with the card: drift, East 2 steps.
@@ -323,9 +323,9 @@ const bre = (card) => ({ type: 'play', card, breach: true });
 
 // ---------- the setup page's content ----------
 {
-  check('rule book link points at v9', RULEBOOK_URL === 'rules/escape-from-oz-rule-book-v9.pdf' && RULEBOOK_VERSION === 'v9' && port.identity.rulebookUrl === RULEBOOK_URL && FOOTER_VERSION === 'Rule book v9 · Prototype art' && port.identity.footer === FOOTER_VERSION);
+  check('rule book link points at v10', RULEBOOK_URL === 'rules/escape-from-oz-rule-book-v10.pdf' && RULEBOOK_VERSION === 'v10' && port.identity.rulebookUrl === RULEBOOK_URL && FOOTER_VERSION === 'Rule book v10 · Prototype art' && port.identity.footer === FOOTER_VERSION);
   const how = howToPlayHtml();
-  check('how to play explains the Gust of Wind card and the first lead', /The Gust of Wind card/.test(how) && /2 steps/.test(how) && /Dorothy leads the first trick of every hand/.test(how) && /rule-book-v9\.pdf/.test(how) && /face down/.test(how) && /face up/.test(how) && !/—/.test(how));
+  check('how to play explains the Gust of Wind card and the first lead', /The Gust of Wind card/.test(how) && /2 steps/.test(how) && /Dorothy leads the first trick of every hand/.test(how) && /rule-book-v10\.pdf/.test(how) && /face down/.test(how) && /face up/.test(how) && !/—/.test(how));
   check('how to play keeps the rule book link as the kit counts it (data-action="rulebook")', /data-action="rulebook"/.test(how));
   const text = gustCardCaption('waiting', null).sub + gustCardCaption('played', { n: 2, steps: 2 }).sub;
   check('no em-dashes in the Gust of Wind card wording', !/—/.test(text));

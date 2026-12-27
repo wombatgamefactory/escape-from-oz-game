@@ -112,13 +112,13 @@ export const SWEEP = {
   // the build notes of the browser game, kept out of anything shipped
   internalDocs: ['oz-game-notes', 'retheme-v[0-9]'],
   // The words this game must never show: its sister game's own words (the hunter, the white whale, the open sea, the harpoons,
-  // the doubloons, the book it is built on, the old title), and everything from the 1939 film, the stage shows and the later
-  // films. Matched in any case, as whole words, in every file that is published and in the page and UI sources the kit's ui-node
+  // the doubloons, the book it is built on, the old title's slug), and everything from the 1939 film, the stage shows and the later
+  // films. "four winds" in words is allowed: a suit is a wind in this game too. Matched in any case, as whole words, in every file that is published and in the page and UI sources the kit's ui-node
   // suite reads. The engine and its tests use the engine's own internal names and are skipped (skipPaths below); a line in the
   // game's own files that has to name an engine identifier carries the marker `engine name` (allowLines below).
   oldTitles: [
     '\\bahab\\b', '\\bwhales?\\b', '\\bwhaling\\b', '\\bwhaleboats?\\b', '\\bharpoons?\\b', '\\bdoubloons?\\b', '\\bmoby\\b', '\\bpequod\\b',
-    '\\bmelville\\b', '\\bsea\\b', '\\bocean\\b', 'four[- ]winds',
+    '\\bmelville\\b', '\\bsea\\b', '\\bocean\\b', 'four-winds',
     // the film, the stage shows and the later films: none of it is in the public-domain book
     'ruby slippers?', 'red slippers?', 'rainbow', 'elphaba', 'galinda', 'fiyero', 'nessarose', '\\bthe wiz\\b', 'munchkinland', '\\btin man\\b',
     'flying monkeys?', 'surrender dorothy', 'return to oz', 'judy garland', 'green[- ]skinned',

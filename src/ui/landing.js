@@ -44,18 +44,18 @@ export function howToPlayHtml(rules) {
     <p class="how__lead">One balloon. Every trick moves it one step across the map of Oz.</p>
     <p class="how__mode">Shown here: <b>${m.name}</b> mode, ${m.tricks} tricks a hand. All three modes are listed at the end.</p>
     <ol class="how__steps">
-      <li><h3>Deal</h3><p>The balloon starts on the centre cell, the Emerald City. ${m.maxRank === 9 ? `Use all ${m.deckSize} cards` : `Take out the 8s and 9s, leaving ${m.deckSize} cards`}: four countries, numbered 1 to ${m.maxRank}. Deal ${m.handSize} to each player and set the other ${m.setAside} aside face down, unseen.</p></li>
-      <li><h3>Lead</h3><p>The leader plays any card. Its country is the <b>led country</b>: it picks the line the balloon moves along. Dorothy leads the first trick of every hand.</p>
-        <ul class="how__winds" aria-label="The four countries">${country('N', 'North, up', 'Gillikins, purple star')}${country('E', 'East, right', 'Munchkins, blue silver shoe')}${country('S', 'South, down', 'Quadlings, red sheaf of grain')}${country('W', 'West, left', 'Winkies, yellow umbrella')}</ul></li>
-      <li><h3>Follow</h3><p>The other player must play the led country if they can. The higher card wins. If they have none, they play any card and the <b>leader wins</b>. There are no trumps.</p></li>
+      <li><h3>Deal</h3><p>The balloon starts on the centre cell, the Emerald City. ${m.maxRank === 9 ? `Use all ${m.deckSize} cards` : `Take out the 8s and 9s, leaving ${m.deckSize} cards`}: four winds, numbered 1 to ${m.maxRank}. Deal ${m.handSize} to each player and set the other ${m.setAside} aside face down, unseen.</p></li>
+      <li><h3>Lead</h3><p>The leader plays any card. Its suit is the <b>wind</b> that blows: it picks the line the balloon moves along. Dorothy leads the first trick of every hand.</p>
+        <ul class="how__winds" aria-label="The four winds">${country('N', 'North, up', 'Gillikins, purple star')}${country('E', 'East, right', 'Munchkins, blue silver shoe')}${country('S', 'South, down', 'Quadlings, red sheaf of grain')}${country('W', 'West, left', 'Winkies, yellow umbrella')}</ul></li>
+      <li><h3>Follow</h3><p>The other player must play the led wind if they can. The higher card wins. If they have none, they play any card and the <b>leader wins</b>. There are no trumps.</p></li>
       <li><h3>Move the balloon</h3>
         <table class="how__table"><thead><tr><th scope="col">What happened</th><th scope="col">The balloon moves</th></tr></thead><tbody>
-          <tr><td>The leader won (the follower followed)</td><td><b>With</b> the led country</td></tr>
-          <tr><td>The follower won</td><td>The <b>opposite</b> way to the led country</td></tr>
-          <tr><td>Drift: the follower could not follow</td><td>The way of the country the follower <b>discarded</b></td></tr>
+          <tr><td>The leader won (the follower followed)</td><td><b>With</b> the led wind</td></tr>
+          <tr><td>The follower won</td><td>The <b>opposite</b> way to the led wind</td></tr>
+          <tr><td>Drift: the follower could not follow</td><td>The way of the wind the follower <b>discarded</b></td></tr>
         </tbody></table>
         <p class="how__note">One step only (two with the Gust of Wind card, below). If a step would leave the map, the balloon stays put. The winner leads next.</p></li>
-      <li><h3>Drift</h3><p>When you cannot follow you lose the trick, but you steer: the balloon goes the way of the country on the card you throw. Sometimes the best card to lose is the one that points the right way.</p></li>
+      <li><h3>Drift</h3><p>When you cannot follow you lose the trick, but you steer: the balloon goes the way of the wind on the card you throw. Sometimes the best card to lose is the one that points the right way.</p></li>
       <li><h3>The Gust of Wind card</h3><p>Dorothy takes the Gust of Wind card face down at the start of each hand. Once a hand, she may play it with a card, leading or following, and turn it face up. That trick moves the balloon <b>2 steps</b> instead of 1, the way the trick sends it. (Here, switch <b>Gust of Wind</b> on, then play your card.) If the Witch wins the trick, the balloon moves 2 steps her way. If Dorothy leads with it, the Witch sees it before she plays.</p>
         <p class="how__note">Each step obeys the edge rule, and a Gust of Wind trick stops as soon as a step lands on the Deadly Desert. The card stays face up and cannot be played again this hand. The Witch has no such card.</p></li>
       <li><h3>Home or caught</h3><p>Only the balloon's cell after the last trick counts. Inside the inner ${zoneSize(m)}, <b>the ${ZONE_WORD}</b>, the Witch wins the hand. On the <b>${OUTSIDE_WORD}</b> (${outsideRings(m)}, ${m.cellsOutside} cells), Dorothy wins the hand. The balloon can touch the ${OUTSIDE_WORD} earlier and be pulled back.</p></li>
@@ -104,7 +104,7 @@ export function extrasOf(setup) {
   const e = (setup && setup.extras) || {};
   return {
     roles: Array.isArray(e.roles) && e.roles.length === 2 ? e.roles : ['random', 'random'],
-    mode: MODES.includes(e.mode) ? e.mode : 'tournament', // the full game (rule book v9): first to 3 hands
+    mode: MODES.includes(e.mode) ? e.mode : 'tournament', // the full game (rule book v10): first to 3 hands
     level: LEVEL_IDS.includes(e.level) ? e.level : FIRST_VISIT_LEVEL,
   };
 }

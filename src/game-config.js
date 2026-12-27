@@ -6,11 +6,11 @@ export const GAME_NAME = 'Dorothy vs the Witch: Escape from Oz';
 /** kebab-case: the repo-style name and the analytics game_name. (Storage keys are literals in src/game/port.js.) */
 export const GAME_SLUG = 'escape-from-oz';
 /** One short strap line for the landing page hero. */
-export const GAME_TAGLINE = 'The country you lead is the way the wind blows.';
+export const GAME_TAGLINE = 'The suit you lead is the wind that blows.';
 /** Where the finished game is published (trailing slash). */
 export const PUBLISH_URL = 'https://www.wombatgamefactory.com/escape-from-oz-game/';
 /** The rule book the landing page and the How to play dialog link to (a file under rules/). The one place that names it. */
-export const RULEBOOK_URL = 'rules/escape-from-oz-rule-book-v9.pdf';
+export const RULEBOOK_URL = 'rules/escape-from-oz-rule-book-v10.pdf';
 /** Footer line under the setup form. */
 export const FOOTER_VERSION = `Rule book ${(/-(v\d+)\.pdf$/.exec(RULEBOOK_URL) || [])[1] || ''} · Prototype art`;
 

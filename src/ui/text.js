@@ -34,7 +34,7 @@ export function moveClause(trick) {
   if (trick.blocked) return `the balloon is pushed ${name} but is at the edge, so it stays put`;
   const go = goWords(trick, name);
   if (!trick.followed) return `the balloon drifts ${go}`;
-  return trick.reversed ? `the balloon moves ${go}, the opposite of the led country` : `the balloon moves ${go}`;
+  return trick.reversed ? `the balloon moves ${go}, the opposite of the led wind` : `the balloon moves ${go}`;
 }
 
 const withCard = (trick, seat) => (trick.breach && trick.breachSeat === seat ? ' with the Gust of Wind card' : '');
@@ -86,12 +86,12 @@ export function followPreviewText(t, followCard) {
   const go = goWords(t, dirName);
   const card = t.breach ? `${name}${t.breachSeat === t.follower ? ' with the Gust of Wind card' : ' (the Gust of Wind card is in play)'}` : name;
   if (!t.followed) {
-    if (t.blocked) return `${card}: you cannot follow, so the leader wins. Your country would push the balloon ${dirName}, but it is at the edge and stays put.`;
-    return `${card}: you cannot follow, so the leader wins and the balloon drifts ${go}, the country of your card.`;
+    if (t.blocked) return `${card}: you cannot follow, so the leader wins. Your wind would push the balloon ${dirName}, but it is at the edge and stays put.`;
+    return `${card}: you cannot follow, so the leader wins and the balloon drifts ${go}, the wind of your card.`;
   }
   if (t.blocked) return `${card}: ${t.winner === t.leader ? 'the leader wins' : 'you win'}. The balloon would be pushed ${dirName} but is at the edge, so it stays put.`;
   if (t.winner === t.leader) return `${card}: the leader wins, so the balloon moves ${go}.`;
-  return `${card}: you win, so the balloon moves ${go}, the opposite of the led country.`;
+  return `${card}: you win, so the balloon moves ${go}, the opposite of the led wind.`;
 }
 
 /** The phrase for "if you lead this card"; `winCell` / `loseCell` are the engine's outcome cells for the balloon. */

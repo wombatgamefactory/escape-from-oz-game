@@ -35,7 +35,7 @@ export const roleStart = (role) => cap(ROLE_THE[role]);
 export const COUNTRY = { N: 'Gillikin', E: 'Munchkin', S: 'Quadling', W: 'Winkie' };
 export const COUNTRY_COLOUR = { N: 'purple', E: 'blue', S: 'red', W: 'yellow' };
 export const COUNTRY_SYMBOL = { N: 'star', E: 'silver shoe', S: 'sheaf of grain', W: 'umbrella' };
-export const suitFull = (suit) => `${SUIT_NAMES[suit]}, the ${COUNTRY[suit]} country`;
+export const suitFull = (suit) => `${SUIT_NAMES[suit]} wind`;
 
 /** Where the balloon is: the engine's game state (or a hand's history entry) holds it under its own name. */
 export const balloonOf = (g) => g.whale; // engine name

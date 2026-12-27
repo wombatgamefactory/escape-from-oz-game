@@ -290,7 +290,7 @@ export function handHtml(vm) {
       label: playable && vm.myTurn ? `${cardName(card)}, playable` : `${cardName(card)}, cannot play now: ${reason}`,
     });
   }).join('');
-  return `<div class="hand${on ? ' hand--gust' : ''}${gameOf(vm).rules.HAND_SIZE > 12 ? ' hand--long' : ''}" style="--n:${cards.length}" role="group" aria-label="Your hand, sorted by country">${body}</div>`;
+  return `<div class="hand${on ? ' hand--gust' : ''}${gameOf(vm).rules.HAND_SIZE > 12 ? ' hand--long' : ''}" style="--n:${cards.length}" role="group" aria-label="Your hand, sorted by wind">${body}</div>`;
 }
 
 /**
@@ -351,7 +351,7 @@ export function handBoxHtml(vm) {
   if (vm.shown === null) return '';
   const title = humanCount(vm) === 2 ? `${vm.names[vm.shown]}'s hand` : 'Your hand';
   return `<div class="g-me"><div class="handbox">
-      <p class="handbox__title">${esc(title)} <span>sorted by country</span></p>
+      <p class="handbox__title">${esc(title)} <span>sorted by wind</span></p>
       ${gustToggleHtml(vm)}
       <div class="hand-wrap">${handHtml(vm)}</div>
       <p class="preview" id="preview" aria-live="polite"></p>
