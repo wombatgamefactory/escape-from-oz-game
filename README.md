@@ -110,4 +110,4 @@ Based on L. Frank Baum's *The Wonderful Wizard of Oz* (1900) and his later Oz bo
 
 ## Copyright
 
-© 2026 Dean Morris. All rights reserved. See [LICENSE](LICENSE).
+© 2026 Dean Morris. All rights reserved. See [LICENSE](LICENSE.md).
