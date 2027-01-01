@@ -323,9 +323,9 @@ const bre = (card) => ({ type: 'play', card, breach: true });
 
 // ---------- the setup page's content ----------
 {
-  check('rule book link points at v11', RULEBOOK_URL === 'rules/escape-from-oz-rule-book-v11.pdf' && RULEBOOK_VERSION === 'v11' && port.identity.rulebookUrl === RULEBOOK_URL && FOOTER_VERSION === '© 2026 Dean Morris. All rights reserved. · Rule book v11 · Prototype art' && port.identity.footer === FOOTER_VERSION);
+  check('rule book link points at v12', RULEBOOK_URL === 'rules/escape-from-oz-rule-book-v12.pdf' && RULEBOOK_VERSION === 'v12' && port.identity.rulebookUrl === RULEBOOK_URL && FOOTER_VERSION === '© 2026 Dean Morris. All rights reserved. · Rule book v12 · Prototype art' && port.identity.footer === FOOTER_VERSION);
   const how = howToPlayHtml();
-  check('how to play explains the Gust of Wind card and the first lead', /The Gust of Wind card/.test(how) && /2 steps/.test(how) && /Dorothy leads the first trick of every hand/.test(how) && /rule-book-v11\.pdf/.test(how) && /face down/.test(how) && /face up/.test(how) && !/—/.test(how));
+  check('how to play explains the Gust of Wind card and the first lead', /The Gust of Wind card/.test(how) && /2 steps/.test(how) && /Dorothy leads the first trick of every hand/.test(how) && /rule-book-v12\.pdf/.test(how) && /face down/.test(how) && /face up/.test(how) && !/—/.test(how));
   check('how to play keeps the rule book link as the kit counts it (data-action="rulebook")', /data-action="rulebook"/.test(how));
   const text = gustCardCaption('waiting', null).sub + gustCardCaption('played', { n: 2, steps: 2 }).sub;
   check('no em-dashes in the Gust of Wind card wording', !/—/.test(text));
